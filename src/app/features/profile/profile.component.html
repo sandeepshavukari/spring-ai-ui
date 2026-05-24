@@ -1,0 +1,87 @@
+<div class="profile-page">
+  <div class="profile-header">
+    <button mat-icon-button routerLink="/chat" matTooltip="Back to chat">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Profile</h1>
+  </div>
+
+  @if (loading) {
+    <div class="loading-center">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else {
+    <mat-card class="profile-card">
+      <mat-card-content>
+
+        <!-- Avatar + identity -->
+        <div class="avatar-section">
+          <div class="avatar-circle">
+            <mat-icon>account_circle</mat-icon>
+          </div>
+          <div class="identity">
+            <h2>{{ user()?.name }}</h2>
+            <p class="email">{{ user()?.email }}</p>
+            <div class="role-chips">
+              @for (role of user()?.roles ?? []; track role) {
+                <span class="role-chip" [class]="'role-' + roleLabel(role)">
+                  {{ roleLabel(role) }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- Edit form -->
+        <div class="edit-section">
+          <h3>Edit Profile</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Display name</mat-label>
+            <input matInput [(ngModel)]="editName" placeholder="Your name">
+            <mat-icon matPrefix>person</mat-icon>
+          </mat-form-field>
+
+          <button mat-flat-button color="primary"
+                  (click)="save()"
+                  [disabled]="saving || !editName.trim()">
+            @if (saving) {
+              <mat-spinner diameter="20" style="display:inline-block;margin-right:8px"></mat-spinner>
+            }
+            Save changes
+          </button>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- Account info -->
+        <div class="info-section">
+          <h3>Account Info</h3>
+          <div class="info-row">
+            <mat-icon>email</mat-icon>
+            <span>{{ user()?.email }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>verified_user</mat-icon>
+            <span>Auth provider: {{ user()?.provider | titlecase }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>calendar_today</mat-icon>
+            <span>Member since {{ user()?.createdAt | date:'mediumDate' }}</span>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="danger-zone">
+          <button mat-stroked-button color="warn" (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            Sign out
+          </button>
+        </div>
+
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

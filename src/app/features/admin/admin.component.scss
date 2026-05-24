@@ -1,0 +1,103 @@
+.admin-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h1 { margin: 0; font-size: 22px; font-weight: 500; }
+    .subtitle { margin: 0; font-size: 13px; color: #757575; }
+  }
+}
+
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 140px;
+
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px !important;
+  }
+
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: #3f51b5;
+  }
+
+  .icon-premium { color: #ff9800; }
+  .icon-admin   { color: #f44336; }
+
+  .stat-value { font-size: 28px; font-weight: 600; line-height: 1; }
+  .stat-label { font-size: 12px; color: #757575; margin-top: 4px; }
+}
+
+.table-card {
+  border-radius: 12px;
+
+  mat-card-header { padding: 16px 16px 0; }
+}
+
+.loading-center {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.users-table {
+  width: 100%;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .user-icon { color: #9e9e9e; font-size: 22px; width: 22px; height: 22px; }
+}
+
+.provider-badge {
+  background: #e8eaf6;
+  color: #3f51b5;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.role-select { min-width: 160px; }
+
+.chip-admin   { background: #ffebee; color: #c62828; }
+.chip-premium { background: #fff3e0; color: #e65100; }
+.chip-user    { background: #e8eaf6; color: #3f51b5; }
+
+.empty-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  color: #9e9e9e;
+
+  mat-icon { font-size: 48px; width: 48px; height: 48px; }
+  p { margin: 8px 0 0; }
+}

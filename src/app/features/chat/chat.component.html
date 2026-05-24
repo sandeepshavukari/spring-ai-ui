@@ -1,0 +1,149 @@
+<mat-sidenav-container class="chat-container">
+
+  <!-- Sidebar -->
+  <mat-sidenav #sidenav mode="side" [opened]="sidenavOpen" class="chat-sidenav">
+    <div class="sidenav-header">
+      <span class="app-title">SpringAI</span>
+      <button mat-icon-button (click)="newSession()" matTooltip="New chat">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <mat-nav-list class="session-list">
+      @for (session of sessions(); track session.id) {
+        <mat-list-item
+          [class.active-session]="activeSession()?.id === session.id"
+          (click)="selectSession(session)">
+          <mat-icon matListItemIcon>chat_bubble_outline</mat-icon>
+          <span matListItemTitle class="session-title">{{ session.title }}</span>
+          <button mat-icon-button matListItemMeta
+                  (click)="deleteSession(session, $event)"
+                  matTooltip="Delete">
+            <mat-icon class="delete-icon">delete_outline</mat-icon>
+          </button>
+        </mat-list-item>
+      }
+
+      @if (sessions().length === 0) {
+        <div class="empty-sessions">
+          <mat-icon>forum</mat-icon>
+          <p>No conversations yet</p>
+        </div>
+      }
+    </mat-nav-list>
+
+    <mat-divider></mat-divider>
+
+    <div class="sidenav-footer">
+      <div class="user-info">
+        <mat-icon>account_circle</mat-icon>
+        <div class="user-details">
+          <span class="user-name">{{ user()?.name }}</span>
+          <span class="user-role">{{ user()?.roles?.[0] | titlecase }}</span>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button mat-icon-button routerLink="/profile" matTooltip="Profile">
+          <mat-icon>settings</mat-icon>
+        </button>
+        @if (user()?.roles?.includes('ROLE_ADMIN')) {
+          <button mat-icon-button routerLink="/admin" matTooltip="Admin">
+            <mat-icon>admin_panel_settings</mat-icon>
+          </button>
+        }
+        <button mat-icon-button (click)="logout()" matTooltip="Logout">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <!-- Main content -->
+  <mat-sidenav-content class="chat-content">
+
+    <!-- Top bar -->
+    <mat-toolbar class="chat-toolbar" color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>{{ activeSession()?.title || 'New Chat' }}</span>
+    </mat-toolbar>
+
+    <!-- Messages -->
+    <div class="messages-area">
+      @if (messages().length === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">smart_toy</mat-icon>
+          <h2>How can I help you today?</h2>
+          <p>Ask me anything, upload a document or image to analyze it.</p>
+        </div>
+      }
+
+      @for (msg of messages(); track msg.id) {
+        <div class="message-row" [class.user-row]="msg.role === 'user'">
+          <div class="bubble" [class.user-bubble]="msg.role === 'user'"
+               [class.ai-bubble]="msg.role === 'assistant'">
+            @if (msg.role === 'assistant') {
+              <mat-icon class="msg-avatar">smart_toy</mat-icon>
+            }
+            <div class="bubble-content">
+              <pre class="message-text">{{ msg.content }}</pre>
+            </div>
+            @if (msg.role === 'user') {
+              <mat-icon class="msg-avatar user-avatar">person</mat-icon>
+            }
+          </div>
+        </div>
+      }
+
+      <div #messagesEnd></div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      @if (attachedFileName) {
+        <div class="attachment-chip">
+          <mat-icon>attach_file</mat-icon>
+          <span>{{ attachedFileName }}</span>
+          <button mat-icon-button (click)="clearAttachment()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <div class="input-row">
+        @if (isPremium()) {
+          <button mat-icon-button (click)="triggerFileInput()"
+                  matTooltip="Attach file" [disabled]="streaming">
+            <mat-icon>attach_file</mat-icon>
+          </button>
+          <input #fileInput type="file" hidden
+                 accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.gif,.webp"
+                 (change)="onFileSelected($event)">
+        }
+
+        <mat-form-field appearance="outline" class="message-input">
+          <textarea matInput
+                    [(ngModel)]="inputText"
+                    (keydown)="onKeydown($event)"
+                    placeholder="Message SpringAI... (Enter to send, Shift+Enter for newline)"
+                    rows="1"
+                    [disabled]="streaming"></textarea>
+        </mat-form-field>
+
+        <button mat-fab color="primary" (click)="send()"
+                [disabled]="!inputText.trim() || streaming || loading"
+                matTooltip="Send">
+          @if (streaming || loading) {
+            <mat-spinner diameter="24" style="display:inline-block"></mat-spinner>
+          } @else {
+            <mat-icon>send</mat-icon>
+          }
+        </button>
+      </div>
+    </div>
+
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,133 @@
+<div class="admin-page">
+
+  <div class="admin-header">
+    <div class="header-left">
+      <button mat-icon-button routerLink="/chat" matTooltip="Back to chat">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div>
+        <h1>Admin Panel</h1>
+        <p class="subtitle">Manage users and roles</p>
+      </div>
+    </div>
+    <button mat-icon-button (click)="load()" matTooltip="Refresh">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="stats-row">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>people</mat-icon>
+        <div>
+          <div class="stat-value">{{ totalUsers() }}</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="icon-premium">star</mat-icon>
+        <div>
+          <div class="stat-value">{{ premiumCount() }}</div>
+          <div class="stat-label">Premium</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="icon-admin">admin_panel_settings</mat-icon>
+        <div>
+          <div class="stat-value">{{ adminCount() }}</div>
+          <div class="stat-label">Admins</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Users table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>Users</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (loading) {
+        <div class="loading-center">
+          <mat-spinner diameter="40"></mat-spinner>
+        </div>
+      } @else {
+        <table mat-table [dataSource]="users()" class="users-table">
+
+          <!-- Name column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let user">
+              <div class="user-cell">
+                <mat-icon class="user-icon">account_circle</mat-icon>
+                <span>{{ user.name }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Email column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+          </ng-container>
+
+          <!-- Provider column -->
+          <ng-container matColumnDef="provider">
+            <th mat-header-cell *matHeaderCellDef>Provider</th>
+            <td mat-cell *matCellDef="let user">
+              <span class="provider-badge">{{ user.provider | titlecase }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Roles column -->
+          <ng-container matColumnDef="roles">
+            <th mat-header-cell *matHeaderCellDef>Roles</th>
+            <td mat-cell *matCellDef="let user">
+              <mat-select
+                [value]="user.roles"
+                multiple
+                (selectionChange)="updateRoles(user, $event.value)"
+                [disabled]="savingId === user.id"
+                class="role-select">
+                @for (role of allRoles; track role) {
+                  <mat-option [value]="role">{{ roleLabel(role) }}</mat-option>
+                }
+              </mat-select>
+              @if (savingId === user.id) {
+                <mat-spinner diameter="16" style="display:inline-block;margin-left:8px"></mat-spinner>
+              }
+            </td>
+          </ng-container>
+
+          <!-- Actions column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let user">
+              <button mat-icon-button color="warn"
+                      (click)="deleteUser(user)"
+                      matTooltip="Delete user">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        @if (users().length === 0) {
+          <div class="empty-table">
+            <mat-icon>people_outline</mat-icon>
+            <p>No users found</p>
+          </div>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+
+</div>

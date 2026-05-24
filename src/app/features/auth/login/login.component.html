@@ -1,0 +1,59 @@
+<div class="page-container">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>Welcome Back</mat-card-title>
+      <mat-card-subtitle>Sign in to SpringAI Chat</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (errorMsg) {
+        <p class="error-msg">{{ errorMsg }}</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="you@example.com">
+          <mat-icon matSuffix>email</mat-icon>
+          @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
+            <mat-error>Email is required</mat-error>
+          }
+          @if (form.get('email')?.hasError('email')) {
+            <mat-error>Invalid email</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
+            <mat-error>Password is required</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit"
+                class="full-width" [disabled]="loading">
+          @if (loading) {
+            <mat-spinner diameter="20" style="display:inline-block"></mat-spinner>
+          } @else {
+            Sign In
+          }
+        </button>
+      </form>
+
+      <mat-divider class="divider"></mat-divider>
+
+      <button mat-stroked-button class="full-width google-btn" (click)="loginWithGoogle()">
+        <mat-icon>login</mat-icon>
+        Continue with Google
+      </button>
+    </mat-card-content>
+
+    <mat-card-actions style="padding: 8px 16px 16px">
+      <span>Don't have an account? <a routerLink="/register">Register</a></span>
+    </mat-card-actions>
+  </mat-card>
+</div>
