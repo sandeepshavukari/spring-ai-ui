@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../models/api.model';
 import { FileDocument } from '../models/file.model';
+import { environment } from '../../../../environments/environment';
 
-const API = 'http://localhost:9090/api/files';
+const API = `${environment.apiUrl}/api/files`;
 
 @Injectable({ providedIn: 'root' })
 export class FileService {

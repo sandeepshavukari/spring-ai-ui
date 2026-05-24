@@ -3,9 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { ApiResponse } from '../models/api.model';
 import { ChatRequest, ChatSession, Message } from '../models/chat.model';
+import { environment } from '../../../../environments/environment';
 
-const API          = 'http://localhost:9090/api/chat';
-const REFRESH_URL  = 'http://localhost:9090/api/auth/refresh';
+const API          = `${environment.apiUrl}/api/chat`;
+const REFRESH_URL  = `${environment.apiUrl}/api/auth/refresh`;
 
 @Injectable({ providedIn: 'root' })
 export class ChatService {

@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiResponse } from '../models/api.model';
 import { User } from '../models/user.model';
+import { environment } from '../../../../environments/environment';
 
-const API = 'http://localhost:9090/api';
+const API = `${environment.apiUrl}/api`;
 
 @Injectable({ providedIn: 'root' })
 export class UserService {

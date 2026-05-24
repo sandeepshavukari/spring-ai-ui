@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { ApiResponse } from '../models/api.model';
 import { AuthResponse, User } from '../models/user.model';
+import { environment } from '../../../../environments/environment';
 
-const API = 'http://localhost:9090';
+const API = environment.apiUrl;
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { ApiResponse } from '../models/api.model';
 import { AuthResponse } from '../models/user.model';
+import { environment } from '../../../../environments/environment';
 
-const REFRESH_URL = 'http://localhost:9090/api/auth/refresh';
+const REFRESH_URL = `${environment.apiUrl}/api/auth/refresh`;
 
 function logout(router: Router) {
   localStorage.clear();
@@ -17,7 +18,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const backend = inject(HttpBackend);   // bypasses interceptors → no circular dependency
   const token   = localStorage.getItem('access_token');
 
-  if (token && req.url.includes('localhost:9090')) {
+  if (token && req.url.startsWith(environment.apiUrl)) {
     req = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
   }
 
